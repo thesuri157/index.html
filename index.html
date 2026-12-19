@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Opportunity Tracker</title>
+<style>
+:root {
+  --navy:#14283c; --blue:#315c78; --paper:#f6f5f1;
+  --white:#fff; --muted:#77818b; --line:#e5e3dd;
+  --green:#286b50; --gold:#ad8140;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);
+font-family:Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:27px 5%;
+display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Georgia,serif;font-size:25px}
+.brand small{display:block;font:10px Arial;letter-spacing:3px;
+color:#c4d0d9;margin-top:7px}
+.header-right{font-size:12px;color:#d4dce3}
+.layout{display:grid;grid-template-columns:225px 1fr;min-height:90vh}
+nav{padding:30px 17px;border-right:1px solid var(--line)}
+nav button{display:block;width:100%;padding:13px;text-align:left;
+border:0;background:transparent;color:#526171;cursor:pointer;
+border-radius:5px;margin-bottom:5px;font-size:13px}
+nav button.active,nav button:hover{background:#e6e9e9;color:var(--navy)}
+main{padding:35px 4%;max-width:1450px;width:100%}
+h1{font:32px Georgia,serif;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+margin-bottom:28px}
+.stat,.panel,.opportunity{background:white;border:1px solid var(--line);
+border-radius:7px;padding:19px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font:29px Georgia;margin-top:10px}
+.section{display:none}
+.section.active{display:block}
+.panel{margin-bottom:20px}
+.panel h2{font:21px Georgia;margin:0 0 17px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select,textarea{padding:11px;border:1px solid var(--line);
+border-radius:4px;background:white;color:var(--navy);font:13px Arial}
+input,select{max-width:100%}
+.toolbar input{flex:1;min-width:180px}
+button.action{background:var(--navy);color:white;border:0;
+border-radius:4px;padding:11px 16px;cursor:pointer}
+button.secondary{background:#e9ecee;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.opportunity h3{font:19px Georgia;margin:9px 0}
+.opportunity p{font-size:13px;color:#687582;line-height:1.6}
+.tag{display:inline-block;background:#edf1f0;color:var(--green);
+padding:5px 8px;font-size:10px;border-radius:3px;margin:3px}
+.meta{font-size:11px;color:var(--muted);line-height:1.9}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.actions button{padding:7px 10px;border:1px solid var(--line);
+background:white;border-radius:3px;cursor:pointer;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+label{display:block;font-size:12px;margin:12px 0 5px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formgrid input,.formgrid select,.formgrid textarea{width:100%}
+footer{padding:25px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:750px){
+.layout{grid-template-columns:1fr}
+nav{display:flex;overflow-x:auto;padding:10px;border-right:0}
+nav button{min-width:max-content;width:auto}
+main{padding:25px 15px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:1fr}
+header{padding:20px}
+.header-right{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">GLOBAL OPPORTUNITY TRACKER
+ <small>RESEARCH · POLICY · GLOBAL MOBILITY</small></div>
+ <div class="header-right">PRIVATE WORKSPACE · PERSONAL EDITION</div>
+</header>
+
+<div class="layout">
+<nav>
+ <button class="active" data-tab="overview">Overview</button>
+ <button data-tab="masters">Master's Programmes</button>
+ <button data-tab="fellowships">Fellowships</button>
+ <button data-tab="youth">Youth Opportunities</button>
+ <button data-tab="travel">International Exposure</button>
+ <button data-tab="careers">Jobs & Careers</button>
+ <button data-tab="applications">Applications</button>
+ <button data-tab="profile">My Profile</button>
+</nav>
+
+<main>
+<section class="section active" id="overview">
+<h1>Opportunity Intelligence</h1>
+<div class="subtitle">Your personal command centre for global opportunities.</div>
+<div class="stats">
+ <div class="stat"><small>ALL OPPORTUNITIES</small><strong id="total">0</strong></div>
+ <div class="stat"><small>FULLY FUNDED</small><strong id="funded">0</strong></div>
+ <div class="stat"><small>APPLICATIONS</small><strong id="applied">0</strong></div>
+ <div class="stat"><small>PRIORITY ITEMS</small><strong id="priority">0</strong></div>
+</div>
+<div class="panel">
+<h2>Today's Opportunity Brief</h2>
+<p>Welcome to your Global Opportunity Tracker. Use this workspace to identify, evaluate and manage international academic, policy and professional opportunities.</p>
+<p><b>Primary objective:</b> Prioritise fully funded opportunities covering tuition, living expenses, travel and participation costs.</p>
+</div>
+<div class="panel">
+<h2>Recently Added Opportunities</h2>
+<div id="recent"></div>
+</div>
+</section>
+
+<section class="section" id="masters">
+<h1>Master's Programmes</h1>
+<div class="subtitle">MPP · MPA · MIA · Technology Policy · AI Governance</div>
+<div id="masters-list" class="cards"></div>
+</section>
+
+<section class="section" id="fellowships">
+<h1>Fellowships</h1>
+<div class="subtitle">Leadership, research, ethics and policy fellowships.</div>
+<div id="fellowships-list" class="cards"></div>
+</section>
+
+<section class="section" id="youth">
+<h1>Youth Policy Opportunities</h1>
+<div class="subtitle">Global representation, diplomacy, policy forums and exchanges.</div>
+<div id="youth-list" class="cards"></div>
+</section>
+
+<section class="section" id="travel">
+<h1>International Exposure</h1>
+<div class="subtitle">Sponsored delegations, summits, travel and international exchanges.</div>
+<div id="travel-list" class="cards"></div>
+</section>
+
+<section class="section" id="careers">
+<h1>Jobs & Careers</h1>
+<div class="subtitle">International affairs, technology policy, governance and research.</div>
+<div id="careers-list" class="cards"></div>
+</section>
+
+<section class="section" id="applications">
+<h1>Application Pipeline</h1>
+<div class="subtitle">Monitor your progress from research to submission.</div>
+<div class="panel"><div id="pipeline"></div></div>
+</section>
+
+<section class="section" id="profile">
+<h1>My Professional Profile</h1>
+<div class="subtitle">Your profile for evaluating opportunity eligibility and relevance.</div>
+<div class="panel">
+<h2>Candidate Information</h2>
+<p><b>Education</b><br>Political Science — Hindu College, University of Delhi<br>MBA — Shoolini University</p>
+<p><b>Leadership</b><br>Co-Founder and CEO — The Geostrata<br>Director of Communications — BRICS Youth Energy Agency</p>
+<p><b>Experience</b><br>Observer Research Foundation<br>Carnegie Ethics Fellowship<br>International policy and conference convening</p>
+<p><b>Research interests</b><br>Indo-Pacific, ASEAN, EU–India, climate, energy, AI governance, ethics and technology policy.</p>
+<p><b>Funding preference</b><br>Full scholarships and fully sponsored international opportunities. No education loans.</p>
+</div>
+</section>
+
+<div class="panel">
+<h2>Add an Opportunity</h2>
+<div class="formgrid">
+<div><label>Opportunity title</label><input id="name" placeholder="Programme or fellowship name"></div>
+<div><label>Organisation</label><input id="org" placeholder="University or organisation"></div>
+<div><label>Category</label><select id="category">
+<option>Master's</option><option>Fellowship</option><option>Youth</option><option>Travel</option><option>Career</option></select></div>
+<div><label>Funding status</label><select id="funding">
+<option>Unverified</option><option>Fully funded</option><option>Partially funded</option><option>Paid / Stipend</option><option>Self-funded</option></select></div>
+<div><label>Deadline</label><input id="deadline" type="date"></div>
+<div><label>Official website</label><input id="url" placeholder="https://"></div>
+<div><label>Airfare coverage</label><select id="air"><option>Unverified</option><option>Covered</option><option>Not covered</option></select></div>
+<div><label>Accommodation</label><select id="stay"><option>Unverified</option><option>Covered</option><option>Not covered</option></select></div>
+<div><label>Meals / Per diem</label><select id="meals"><option>Unverified</option><option>Covered</option><option>Not covered</option></select></div>
+<div><label>Visa costs</label><select id="visa"><option>Unverified</option><option>Covered</option><option>Not covered</option></select></div>
+<div><label>Tuition / Participation fee</label><select id="fees"><option>Unverified</option><option>Covered</option><option>Not covered</option></select></div>
+<div><label>Application status</label><select id="status">
+<option>Researching</option><option>Not Started</option><option>Drafting</option><option>Submitted</option><option>Skip</option></select></div>
+</div>
+<label>Notes and eligibility</label>
+<textarea id="notes" rows="3" style="width:100%" placeholder="Eligibility, benefits, requirements, verification notes..."></textarea>
+<br><br>
+<button class="action" onclick="addOpportunity()">Save Opportunity</button>
+</div>
+
+<footer>GLOBAL OPPORTUNITY TRACKER · PERSONAL RESEARCH WORKSPACE</footer>
+</main>
+</div>
+
+<script>
+const initial = [
+ {name:"MPP / MPA Scholarship Search",org:"Global Universities",category:"Master's",funding:"Unverified",status:"Researching",notes:"Identify full tuition and living-cost scholarships. Verify individual university awards."},
+ {name:"International Affairs Fellowships",org:"Global Policy Institutions",category:"Fellowship",funding:"Unverified",status:"Researching",notes:"Research international affairs and public policy fellowships."},
+ {name:"Youth Policy Forums",org:"International Organisations",category:"Youth",funding:"Unverified",status:"Researching",notes:"Prioritise funded participation and sponsored travel."},
+ {name:"Technology Policy Research Roles",org:"Policy Institutions",category:"Career",funding:"Unverified",status:"Researching",notes:"Focus on AI governance, technology policy and digital regulation."}
+];
+let items;
+try {items=JSON.parse(localStorage.getItem("got-items")) || initial;}
+catch(e){items=initial;}
+
+function save(){
+ localStorage.setItem("got-items",JSON.stringify(items));
+ render();
+}
+function safe(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addOpportunity(){
+ const name=document.getElementById("name").value.trim();
+ if(!name){alert("Please enter an opportunity title.");return;}
+ items.unshift({
+ name,org:document.getElementById("org").value,
+ category:document.getElementById("category").value,
+ funding:document.getElementById("funding").value,
+ deadline:document.getElementById("deadline").value,
+ url:document.getElementById("url").value,
+ air:document.getElementById("air").value,
+ stay:document.getElementById("stay").value,
+ meals:document.getElementById("meals").value,
+ visa:document.getElementById("visa").value,
+ fees:document.getElementById("fees").value,
+ status:document.getElementById("status").value,
+ notes:document.getElementById("notes").value
+ });
+ ["name","org","deadline","url","notes"].forEach(id=>document.getElementById(id).value="");
+ save();
+ alert("Opportunity saved in this browser.");
+}
+function removeItem(i){
+ if(confirm("Delete this opportunity?")){items.splice(i,1);save();}
+}
+function updateStatus(i,status){
+ items[i].status=status;save();
+}
+function card(item,i){
+ return `<article class="opportunity">
+ <span class="tag">${safe(item.category)}</span>
+ <span class="tag">${safe(item.funding)}</span>
+ <h3>${safe(item.name)}</h3>
+ <p>${safe(item.org)}</p>
+ <div class="meta">Deadline: ${safe(item.deadline||"Not entered")}<br>
+ Status: ${safe(item.status)}<br>
+ Airfare: ${safe(item.air||"Unverified")} · Accommodation: ${safe(item.stay||"Unverified")}<br>
+ Meals: ${safe(item.meals||"Unverified")} · Visa: ${safe(item.visa||"Unverified")}<br>
+ Fees: ${safe(item.fees||"Unverified")}</div>
+ <p>${safe(item.notes)}</p>
+ ${item.url?`<a href="${safe(item.url)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>`:""}
+ <div class="actions">
+ <select onchange="updateStatus(${i},this.value)">
+ ${["Not Started","Researching","Drafting","Submitted","Skip"].map(s=>`<option ${item.status===s?"selected":""}>${s}</option>`).join("")}
+ </select>
+ <button onclick="removeItem(${i})">Delete</button>
+ </div></article>`;
+}
+function render(){
+ document.getElementById("total").textContent=items.length;
+ document.getElementById("funded").textContent=items.filter(x=>x.funding==="Fully funded").length;
+ document.getElementById("applied").textContent=items.filter(x=>x.status==="Submitted").length;
+ document.getElementById("priority").textContent=items.filter(x=>x.status==="Drafting").length;
+ const groups={"Master's":"masters-list","Fellowship":"fellowships-list","Youth":"youth-list","Travel":"travel-list","Career":"careers-list"};
+ Object.entries(groups).forEach(([cat,id])=>{
+  const list=items.map((x,i)=>({x,i})).filter(v=>v.x.category===cat);
+  document.getElementById(id).innerHTML=list.length?list.map(v=>card(v.x,v.i)).join(""):"<p>No opportunities added yet.</p>";
+ });
+ document.getElementById("recent").innerHTML=items.slice(0,5).map(x=>`<p>${safe(x.name)} — ${safe(x.funding)}</p>`).join("")||"No entries yet.";
+ document.getElementById("pipeline").innerHTML=items.length?
+ "<table><tr><th>Opportunity</th><th>Category</th><th>Status</th><th>Funding</th></tr>"+
+ items.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.category)}</td><td>${safe(x.status)}</td><td>${safe(x.funding)}</td></tr>`).join("")+"</table>":"No applications tracked yet.";
+}
+document.querySelectorAll("nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.tab).classList.add("active");
+ });
+});
+render();
+</script>
+</body>
+</html>
